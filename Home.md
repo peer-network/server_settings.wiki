@@ -15,17 +15,17 @@
 
  1883  sudo systemctl start alloy
  1883  sudo systemctl enable alloy
-
+```
 
 ```
-// Loki client
+## Loki client
 loki.write "default" {
   endpoint {
     url = "http://10.50.1.150:3100/loki/api/v1/push"
   }
 }
 
-// Read system logs
+## Read system logs
 local.file "syslog" {
   path = "/var/log/syslog"
   labels = {
@@ -34,13 +34,13 @@ local.file "syslog" {
   }
 }
 
-// Send syslog → Loki
+## Send syslog → Loki
 loki.process "syslog" {
   forward_to = [loki.write.default.receiver]
   from       = [local.file.syslog.receiver]
 }
 
-// Journal logs (systemd)
+## Journal logs (systemd)
 local.journal "systemd" {
   labels = {
     job = "systemd",
